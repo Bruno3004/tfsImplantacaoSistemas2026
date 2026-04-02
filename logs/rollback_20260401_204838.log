@@ -1,0 +1,72 @@
+[20:48:38] === Iniciando rollback a partir de backups/20260401_204801 ===
+[20:48:38] Parando containers...
+ Container tf05-api-1  Stopping
+ Container tf05-api-1  Stopped
+ Container tf05-api-1  Removing
+ Container tf05-api-1  Removed
+ Network tf05_default  Removing
+ Network tf05_default  Removed
+[20:48:39] Restaurando banco de dados...
+[20:49:04] Banco restaurado.
+[20:49:04] Restaurando configurações...
+[20:49:04] Reiniciando serviços...
+ redis Pulling 
+ 1c2c8d1ee428 Pulling fs layer 
+ 4f4fb700ef54 Pulling fs layer 
+ bc1da058f299 Pulling fs layer 
+ 2a97533d89ca Pulling fs layer 
+ bd53938b1271 Pulling fs layer 
+ 09a5a0c32a23 Pulling fs layer 
+ 7ad54b3c4cef Pulling fs layer 
+ 9fe3744a2eac Pulling fs layer 
+ 4f4fb700ef54 Already exists 
+ 9fe3744a2eac Download complete 
+ 2a97533d89ca Download complete 
+ bc1da058f299 Downloading [===========================================>       ]  3.146MB/3.644MB
+ bd53938b1271 Download complete 
+ 09a5a0c32a23 Download complete 
+ 1c2c8d1ee428 Download complete 
+ bc1da058f299 Download complete 
+ 7ad54b3c4cef Downloading [====>                                              ]  1.049MB/12.41MB
+ bc1da058f299 Extracting 1 s
+ 7ad54b3c4cef Downloading [========>                                          ]  2.097MB/12.41MB
+ bc1da058f299 Pull complete 
+ 7ad54b3c4cef Downloading [============>                                      ]  3.146MB/12.41MB
+ bd53938b1271 Extracting 1 s
+ 09a5a0c32a23 Pull complete 
+ 7ad54b3c4cef Downloading [================>                                  ]  4.194MB/12.41MB
+ 9fe3744a2eac Extracting 1 s
+ bd53938b1271 Pull complete 
+ 7ad54b3c4cef Downloading [=====================>                             ]  5.243MB/12.41MB
+ 9fe3744a2eac Pull complete 
+ 7ad54b3c4cef Downloading [=========================>                         ]  6.291MB/12.41MB
+ 7ad54b3c4cef Downloading [=================================>                 ]  8.389MB/12.41MB
+ 7ad54b3c4cef Downloading [======================================>            ]  9.437MB/12.41MB
+ 7ad54b3c4cef Downloading [==========================================>        ]  10.49MB/12.41MB
+ 7ad54b3c4cef Downloading [==================================================>]  12.41MB/12.41MB
+ 7ad54b3c4cef Download complete 
+ 7ad54b3c4cef Extracting 1 s
+ 2a97533d89ca Pull complete 
+ 7ad54b3c4cef Pull complete 
+ 4f4fb700ef54 Pull complete 
+ 1c2c8d1ee428 Pull complete 
+ redis Pulled 
+ Container tf05-redis-1  Creating
+ Container tf05-db-1  Running
+ Container tf05-api-1  Creating
+ Container tf05-api-1  Created
+ Container tf05-dashboard-1  Creating
+ Container tf05-redis-1  Created
+ Container tf05-dashboard-1  Created
+ Container tf05-redis-1  Starting
+ Container tf05-db-1  Waiting
+ Container tf05-redis-1  Started
+ Container tf05-db-1  Healthy
+ Container tf05-api-1  Starting
+ Container tf05-api-1  Started
+ Container tf05-dashboard-1  Starting
+ Container tf05-dashboard-1  Started
+[20:49:25] Verificando saúde após rollback...
+[20:49:25] Verificando saúde de todos os serviços...
+[31m✘ API indisponível[0m
+[20:49:27] AVISO: serviços ainda degradados após rollback.

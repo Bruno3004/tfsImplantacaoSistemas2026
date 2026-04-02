@@ -1,0 +1,24 @@
+alerts:
+  email:
+    enabled: false
+    smtp_server: smtp.gmail.com
+    smtp_port: 587
+    username: alerts@example.com
+    password: app-password
+    recipients:
+      - admin@example.com
+      - devops@example.com
+
+  webhook:
+    enabled: true
+    url: https://hooks.slack.com/services/xxx
+    method: POST
+    headers:
+      Content-Type: application/json
+    payload_template: |
+      {
+        "text": "🚨 Alert: {service} is {status} - {message}"
+      }
+
+  cooldown: 300s
+  repeat_interval: 3600s

@@ -1,0 +1,302 @@
+[20:56:48] === Iniciando deploy ===
+[20:56:48] AVISO: banco não está rodando, pulando backup.
+[20:56:48] Construindo novas imagens...
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.17kB 0.0s done
+#1 DONE 0.0s
+
+#2 [dashboard internal] load build definition from Dockerfile
+#2 transferring dockerfile: 473B done
+#2 DONE 0.0s
+
+#3 [api internal] load build definition from Dockerfile
+#3 transferring dockerfile: 311B done
+#3 DONE 0.0s
+
+#4 [api internal] load metadata for docker.io/library/python:3.11-slim
+#4 ...
+
+#5 [dashboard internal] load metadata for docker.io/library/nginx:alpine
+#5 DONE 0.5s
+
+#4 [api internal] load metadata for docker.io/library/python:3.11-slim
+#4 DONE 0.5s
+
+#6 [dashboard internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [api internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8 [api internal] load build context
+#8 transferring context: 438B done
+#8 DONE 0.0s
+
+#9 [dashboard 1/3] FROM docker.io/library/nginx:alpine@sha256:e7257f1ef28ba17cf7c248cb8ccf6f0c6e0228ab9c315c152f9c203cd34cf6d1
+#9 resolve docker.io/library/nginx:alpine@sha256:e7257f1ef28ba17cf7c248cb8ccf6f0c6e0228ab9c315c152f9c203cd34cf6d1 0.0s done
+#9 DONE 0.0s
+
+#10 [api 1/5] FROM docker.io/library/python:3.11-slim@sha256:9358444059ed78e2975ada2c189f1c1a3144a5dab6f35bff8c981afb38946634
+#10 resolve docker.io/library/python:3.11-slim@sha256:9358444059ed78e2975ada2c189f1c1a3144a5dab6f35bff8c981afb38946634 0.0s done
+#10 DONE 0.0s
+
+#11 [api 3/5] COPY requirements.txt .
+#11 CACHED
+
+#12 [api 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#12 CACHED
+
+#13 [api 2/5] WORKDIR /app
+#13 CACHED
+
+#14 [api 5/5] COPY . .
+#14 CACHED
+
+#15 [dashboard internal] load build context
+#15 transferring context: 211B done
+#15 DONE 0.0s
+
+#16 [dashboard 2/3] COPY . /usr/share/nginx/html
+#16 CACHED
+
+#17 [dashboard 3/3] RUN echo 'server {     listen 80;     root /usr/share/nginx/html;     index index.html;     location /health { return 200 "OK"; add_header Content-Type text/plain; }     location / { try_files $uri $uri/ /index.html; } }' > /etc/nginx/conf.d/default.conf
+#17 CACHED
+
+#18 [dashboard] exporting to image
+#18 exporting layers done
+#18 exporting manifest sha256:ede93e183f21ee470e7415fd50f3937096af3f64a26eddfad28a7ba486d63847 done
+#18 exporting config sha256:8061affbd8f027988f2bb41ac9aa79b30f7cd4e7a8df8a50adf2564a5993a6a1 done
+#18 exporting attestation manifest sha256:4db4bab466558272d0264a306efd334fd463b7344856f51785cc2274d511e561 0.0s done
+#18 exporting manifest list sha256:bc0d538a0039350f8f70b377dc4244056b7b5bd9e0ca833f0006eacd76872132 0.0s done
+#18 naming to docker.io/library/tf05-dashboard:latest done
+#18 unpacking to docker.io/library/tf05-dashboard:latest 0.0s done
+#18 DONE 0.1s
+
+#19 [api] exporting to image
+#19 exporting layers done
+#19 exporting manifest sha256:b5e3128dee6e9d779c05f42ec4da9399e9b6eba7d0a23e7a50771fd9d6b45e9b done
+#19 exporting config sha256:8529de1b57e8e63a511881f2d011b0d85d7d9f7d7075b4b75c480414ac1bf4ac done
+#19 exporting attestation manifest sha256:8c2fba24cecba7718bf9e22816222d10ca1d1fba478159cfc4cd7ebbd2bd631c 0.0s done
+#19 exporting manifest list sha256:cf1ec419bd772b6693491df1de38a5d2734a05c69bdf28c1114afd981b5096c0 0.0s done
+#19 naming to docker.io/library/tf05-api:latest done
+#19 unpacking to docker.io/library/tf05-api:latest 0.0s done
+#19 DONE 0.1s
+
+#20 [api] resolving provenance for metadata file
+#20 DONE 0.0s
+
+#21 [dashboard] resolving provenance for metadata file
+#21 DONE 0.0s
+ tf05-api  Built
+ tf05-dashboard  Built
+[20:56:50] Subindo serviços...
+ db Pulling 
+ redis Pulling 
+ bf295aa7a64c Pulling fs layer 
+ 6b36925b3510 Pulling fs layer 
+ 4a8dcc9ff6fd Pulling fs layer 
+ dc66e2c13be5 Pulling fs layer 
+ bfb0a9f61bdf Pulling fs layer 
+ d7ea68590de1 Pulling fs layer 
+ e0210f91556c Pulling fs layer 
+ d513847b8a76 Pulling fs layer 
+ 385079160787 Pulling fs layer 
+ fffbff44edaf Pulling fs layer 
+ 9fe3744a2eac Pulling fs layer 
+ 09a5a0c32a23 Pulling fs layer 
+ 2a97533d89ca Pulling fs layer 
+ 1c2c8d1ee428 Pulling fs layer 
+ bd53938b1271 Pulling fs layer 
+ 7ad54b3c4cef Pulling fs layer 
+ 4f4fb700ef54 Pulling fs layer 
+ bc1da058f299 Pulling fs layer 
+ 4f4fb700ef54 Already exists 
+ 6b36925b3510 Download complete 
+ 09a5a0c32a23 Download complete 
+ d7ea68590de1 Download complete 
+ fffbff44edaf Download complete 
+ dc66e2c13be5 Download complete 
+ e0210f91556c Download complete 
+ d513847b8a76 Download complete 
+ 4a8dcc9ff6fd Download complete 
+ bfb0a9f61bdf Downloading [>                                                  ]  1.049MB/105.2MB
+ bf295aa7a64c Download complete 
+ 6b36925b3510 Extracting 1 s
+ bf295aa7a64c Pull complete 
+ bd53938b1271 Download complete 
+ 2a97533d89ca Download complete 
+ 1c2c8d1ee428 Download complete 
+ 385079160787 Download complete 
+ bfb0a9f61bdf Downloading [>                                                  ]  2.097MB/105.2MB
+ 6b36925b3510 Pull complete 
+ dc66e2c13be5 Pull complete 
+ 385079160787 Pull complete 
+ 7ad54b3c4cef Downloading [====>                                              ]  1.049MB/12.41MB
+ bc1da058f299 Downloading [==============>                                    ]  1.049MB/3.644MB
+ bfb0a9f61bdf Downloading [=>                                                 ]  4.194MB/105.2MB
+ 9fe3744a2eac Download complete 
+ 7ad54b3c4cef Downloading [========>                                          ]  2.097MB/12.41MB
+ bc1da058f299 Downloading [============================>                      ]  2.097MB/3.644MB
+ bfb0a9f61bdf Downloading [==>                                                ]  5.243MB/105.2MB
+ bc1da058f299 Downloading [===========================================>       ]  3.146MB/3.644MB
+ 7ad54b3c4cef Downloading [============>                                      ]  3.146MB/12.41MB
+ bfb0a9f61bdf Downloading [==>                                                ]  6.291MB/105.2MB
+ 7ad54b3c4cef Downloading [================>                                  ]  4.194MB/12.41MB
+ bc1da058f299 Download complete 
+ bfb0a9f61bdf Downloading [===>                                               ]   7.34MB/105.2MB
+ bc1da058f299 Extracting 1 s
+ 7ad54b3c4cef Downloading [=====================>                             ]  5.243MB/12.41MB
+ bfb0a9f61bdf Downloading [===>                                               ]  8.389MB/105.2MB
+ bc1da058f299 Extracting 1 s
+ 7ad54b3c4cef Downloading [=========================>                         ]  6.291MB/12.41MB
+ bfb0a9f61bdf Downloading [====>                                              ]  9.437MB/105.2MB
+ bc1da058f299 Pull complete 
+ 7ad54b3c4cef Downloading [=============================>                     ]   7.34MB/12.41MB
+ bfb0a9f61bdf Downloading [====>                                              ]  10.49MB/105.2MB
+ 09a5a0c32a23 Pull complete 
+ bd53938b1271 Extracting 1 s
+ 7ad54b3c4cef Downloading [=============================>                     ]   7.34MB/12.41MB
+ bfb0a9f61bdf Downloading [=====>                                             ]  11.53MB/105.2MB
+ bd53938b1271 Pull complete 
+ 9fe3744a2eac Extracting 1 s
+ 7ad54b3c4cef Downloading [=================================>                 ]  8.389MB/12.41MB
+ bfb0a9f61bdf Downloading [=====>                                             ]  11.53MB/105.2MB
+ 9fe3744a2eac Pull complete 
+ 7ad54b3c4cef Downloading [======================================>            ]  9.437MB/12.41MB
+ bfb0a9f61bdf Downloading [=====>                                             ]  12.58MB/105.2MB
+ 7ad54b3c4cef Downloading [==========================================>        ]  10.49MB/12.41MB
+ bfb0a9f61bdf Downloading [======>                                            ]  13.63MB/105.2MB
+ 7ad54b3c4cef Downloading [==============================================>    ]  11.53MB/12.41MB
+ bfb0a9f61bdf Downloading [======>                                            ]  14.68MB/105.2MB
+ 7ad54b3c4cef Download complete 
+ bfb0a9f61bdf Downloading [=======>                                           ]  15.73MB/105.2MB
+ 7ad54b3c4cef Extracting 1 s
+ bfb0a9f61bdf Downloading [=======>                                           ]  16.78MB/105.2MB
+ 7ad54b3c4cef Extracting 1 s
+ 4f4fb700ef54 Pull complete 
+ bfb0a9f61bdf Downloading [========>                                          ]  17.83MB/105.2MB
+ 2a97533d89ca Pull complete 
+ 7ad54b3c4cef Pull complete 
+ 1c2c8d1ee428 Pull complete 
+ redis Pulled 
+ bfb0a9f61bdf Downloading [========>                                          ]  18.87MB/105.2MB
+ bfb0a9f61bdf Downloading [=========>                                         ]  19.92MB/105.2MB
+ bfb0a9f61bdf Downloading [=========>                                         ]  20.97MB/105.2MB
+ bfb0a9f61bdf Downloading [==========>                                        ]  22.02MB/105.2MB
+ bfb0a9f61bdf Downloading [===========>                                       ]  24.12MB/105.2MB
+ bfb0a9f61bdf Downloading [===========>                                       ]  25.17MB/105.2MB
+ bfb0a9f61bdf Downloading [============>                                      ]  26.21MB/105.2MB
+ bfb0a9f61bdf Downloading [============>                                      ]  27.26MB/105.2MB
+ bfb0a9f61bdf Downloading [=============>                                     ]  28.31MB/105.2MB
+ bfb0a9f61bdf Downloading [==============>                                    ]  30.41MB/105.2MB
+ bfb0a9f61bdf Downloading [==============>                                    ]  31.46MB/105.2MB
+ bfb0a9f61bdf Downloading [===============>                                   ]  32.51MB/105.2MB
+ bfb0a9f61bdf Downloading [===============>                                   ]  33.55MB/105.2MB
+ bfb0a9f61bdf Downloading [================>                                  ]   34.6MB/105.2MB
+ bfb0a9f61bdf Downloading [=================>                                 ]   36.7MB/105.2MB
+ bfb0a9f61bdf Downloading [=================>                                 ]  37.75MB/105.2MB
+ bfb0a9f61bdf Downloading [==================>                                ]   38.8MB/105.2MB
+ bfb0a9f61bdf Downloading [==================>                                ]  39.85MB/105.2MB
+ bfb0a9f61bdf Downloading [===================>                               ]  40.89MB/105.2MB
+ bfb0a9f61bdf Downloading [====================>                              ]  42.99MB/105.2MB
+ bfb0a9f61bdf Downloading [====================>                              ]  44.04MB/105.2MB
+ bfb0a9f61bdf Downloading [=====================>                             ]  45.09MB/105.2MB
+ bfb0a9f61bdf Downloading [=====================>                             ]  46.14MB/105.2MB
+ bfb0a9f61bdf Downloading [======================>                            ]  47.19MB/105.2MB
+ bfb0a9f61bdf Downloading [======================>                            ]  48.23MB/105.2MB
+ bfb0a9f61bdf Downloading [=======================>                           ]  50.33MB/105.2MB
+ bfb0a9f61bdf Downloading [========================>                          ]  52.43MB/105.2MB
+ bfb0a9f61bdf Downloading [=========================>                         ]  53.48MB/105.2MB
+ bfb0a9f61bdf Downloading [=========================>                         ]  54.53MB/105.2MB
+ bfb0a9f61bdf Downloading [==========================>                        ]  55.57MB/105.2MB
+ bfb0a9f61bdf Downloading [===========================>                       ]  57.67MB/105.2MB
+ bfb0a9f61bdf Downloading [===========================>                       ]  58.72MB/105.2MB
+ bfb0a9f61bdf Downloading [============================>                      ]  59.77MB/105.2MB
+ bfb0a9f61bdf Downloading [============================>                      ]  60.82MB/105.2MB
+ bfb0a9f61bdf Downloading [=============================>                     ]  61.87MB/105.2MB
+ bfb0a9f61bdf Downloading [=============================>                     ]  62.91MB/105.2MB
+ bfb0a9f61bdf Downloading [==============================>                    ]  65.01MB/105.2MB
+ bfb0a9f61bdf Downloading [===============================>                   ]  66.06MB/105.2MB
+ bfb0a9f61bdf Downloading [================================>                  ]  68.16MB/105.2MB
+ bfb0a9f61bdf Downloading [================================>                  ]  69.21MB/105.2MB
+ bfb0a9f61bdf Downloading [=================================>                 ]   71.3MB/105.2MB
+ bfb0a9f61bdf Downloading [==================================>                ]  72.35MB/105.2MB
+ bfb0a9f61bdf Downloading [==================================>                ]   73.4MB/105.2MB
+ bfb0a9f61bdf Downloading [===================================>               ]  74.45MB/105.2MB
+ bfb0a9f61bdf Downloading [===================================>               ]   75.5MB/105.2MB
+ bfb0a9f61bdf Downloading [====================================>              ]  76.55MB/105.2MB
+ bfb0a9f61bdf Downloading [====================================>              ]  77.59MB/105.2MB
+ bfb0a9f61bdf Downloading [=====================================>             ]  79.69MB/105.2MB
+ bfb0a9f61bdf Downloading [======================================>            ]  80.74MB/105.2MB
+ bfb0a9f61bdf Downloading [======================================>            ]  81.79MB/105.2MB
+ bfb0a9f61bdf Downloading [=======================================>           ]  82.84MB/105.2MB
+ bfb0a9f61bdf Downloading [=======================================>           ]  83.89MB/105.2MB
+ bfb0a9f61bdf Downloading [========================================>          ]  85.98MB/105.2MB
+ bfb0a9f61bdf Downloading [=========================================>         ]  87.03MB/105.2MB
+ bfb0a9f61bdf Downloading [=========================================>         ]  88.08MB/105.2MB
+ bfb0a9f61bdf Downloading [==========================================>        ]  89.13MB/105.2MB
+ bfb0a9f61bdf Downloading [==========================================>        ]  90.18MB/105.2MB
+ bfb0a9f61bdf Downloading [===========================================>       ]  92.27MB/105.2MB
+ bfb0a9f61bdf Downloading [============================================>      ]  93.32MB/105.2MB
+ bfb0a9f61bdf Downloading [============================================>      ]  94.37MB/105.2MB
+ bfb0a9f61bdf Downloading [=============================================>     ]  95.42MB/105.2MB
+ bfb0a9f61bdf Downloading [==============================================>    ]  97.52MB/105.2MB
+ bfb0a9f61bdf Downloading [==============================================>    ]  98.57MB/105.2MB
+ bfb0a9f61bdf Downloading [===============================================>   ]  99.61MB/105.2MB
+ bfb0a9f61bdf Downloading [===============================================>   ]  100.7MB/105.2MB
+ bfb0a9f61bdf Downloading [================================================>  ]  101.7MB/105.2MB
+ bfb0a9f61bdf Downloading [=================================================> ]  103.8MB/105.2MB
+ bfb0a9f61bdf Downloading [==================================================>]  105.2MB/105.2MB
+ bfb0a9f61bdf Downloading [==================================================>]  105.2MB/105.2MB
+ bfb0a9f61bdf Downloading [==================================================>]  105.2MB/105.2MB
+ bfb0a9f61bdf Download complete 
+ bfb0a9f61bdf Extracting 1 s
+ bfb0a9f61bdf Extracting 1 s
+ bfb0a9f61bdf Extracting 1 s
+ bfb0a9f61bdf Extracting 1 s
+ bfb0a9f61bdf Extracting 1 s
+ bfb0a9f61bdf Extracting 1 s
+ bfb0a9f61bdf Extracting 1 s
+ bfb0a9f61bdf Extracting 1 s
+ bfb0a9f61bdf Extracting 1 s
+ bfb0a9f61bdf Extracting 1 s
+ bfb0a9f61bdf Extracting 2 s
+ bfb0a9f61bdf Extracting 2 s
+ bfb0a9f61bdf Extracting 2 s
+ bfb0a9f61bdf Extracting 2 s
+ e0210f91556c Pull complete 
+ d513847b8a76 Pull complete 
+ bfb0a9f61bdf Pull complete 
+ d7ea68590de1 Pull complete 
+ fffbff44edaf Pull complete 
+ 4a8dcc9ff6fd Pull complete 
+ db Pulled 
+ Network tf05_default  Creating
+ Network tf05_default  Created
+ Container tf05-db-1  Creating
+ Container tf05-redis-1  Creating
+ Container tf05-db-1  Created
+ Container tf05-redis-1  Created
+ Container tf05-api-1  Creating
+ Container tf05-api-1  Created
+ Container tf05-dashboard-1  Creating
+ Container tf05-dashboard-1  Created
+ Container tf05-redis-1  Starting
+ Container tf05-db-1  Starting
+ Container tf05-redis-1  Started
+ Container tf05-db-1  Started
+ Container tf05-db-1  Waiting
+ Container tf05-db-1  Healthy
+ Container tf05-api-1  Starting
+ Container tf05-api-1  Started
+ Container tf05-dashboard-1  Starting
+ Container tf05-dashboard-1  Started
+[20:57:16] Aguardando API ficar disponível...
+[20:57:17]   Tentativa 1/18...
+[20:57:22] Verificando saúde pós-deploy...
+[20:57:22] Verificando saúde de todos os serviços...
+[31m✘ Falha ao obter status[0m
+[20:57:22] ERRO: serviços não saudáveis após deploy. Executando rollback...
+[20:57:22] ERRO: diretório de backup não encontrado: backups/20260401_205648

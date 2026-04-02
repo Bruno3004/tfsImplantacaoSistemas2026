@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Monitoramento</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard">
+        <header>
+            <h1>📊 Dashboard de Monitoramento</h1>
+            <div class="header-right">
+                <span id="last-update">Atualizando...</span>
+                <div class="status-card" id="overall-status">
+                    <span class="status-indicator" id="overall-dot">●</span>
+                    <span id="overall-text">Verificando...</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="services-grid" id="services-grid">
+                <!-- Preenchido via JS -->
+            </section>
+
+            <section class="charts-section">
+                <div class="chart-container">
+                    <h3>Response Time — últimas 24h (ms)</h3>
+                    <canvas id="responseTimeChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Uptime por Serviço (%)</h3>
+                    <canvas id="uptimeChart"></canvas>
+                </div>
+            </section>
+
+            <section class="alerts-section">
+                <h3>⚠️ Alertas Recentes</h3>
+                <div class="alerts-list" id="alerts-list">
+                    <p class="empty-msg">Carregando alertas...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/charts.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

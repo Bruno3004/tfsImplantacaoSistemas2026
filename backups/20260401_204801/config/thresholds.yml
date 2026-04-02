@@ -1,0 +1,30 @@
+thresholds:
+  response_time:
+    warning: 1000
+    critical: 5000
+    unit: ms
+
+  uptime:
+    warning: 95.0
+    critical: 90.0
+    unit: percent
+
+  error_rate:
+    warning: 5.0
+    critical: 10.0
+    unit: percent
+
+  cpu_usage:
+    warning: 70.0
+    critical: 90.0
+    unit: percent
+
+  memory_usage:
+    warning: 80.0
+    critical: 95.0
+    unit: percent
+
+  disk_usage:
+    warning: 75.0
+    critical: 90.0
+    unit: percent

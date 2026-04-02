@@ -1,0 +1,168 @@
+[20:59:59] === Iniciando build automatizado ===
+[20:59:59] Dependências OK
+[21:00:00] Configurações OK
+[21:00:00] Construindo imagens Docker...
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.21kB 0.0s done
+#1 DONE 0.0s
+
+#2 [dashboard internal] load build definition from Dockerfile
+#2 transferring dockerfile: 473B done
+#2 DONE 0.0s
+
+#3 [api internal] load build definition from Dockerfile
+#3 transferring dockerfile: 311B done
+#3 DONE 0.0s
+
+#4 [api internal] load metadata for docker.io/library/python:3.11-slim
+#4 DONE 0.2s
+
+#5 [dashboard internal] load metadata for docker.io/library/nginx:alpine
+#5 DONE 0.3s
+
+#6 [api internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [api internal] load build context
+#7 transferring context: 438B done
+#7 DONE 0.0s
+
+#8 [api 1/5] FROM docker.io/library/python:3.11-slim@sha256:9358444059ed78e2975ada2c189f1c1a3144a5dab6f35bff8c981afb38946634
+#8 resolve docker.io/library/python:3.11-slim@sha256:9358444059ed78e2975ada2c189f1c1a3144a5dab6f35bff8c981afb38946634 0.0s done
+#8 DONE 0.0s
+
+#9 [dashboard internal] load .dockerignore
+#9 transferring context: 2B done
+#9 DONE 0.0s
+
+#10 [api 2/5] WORKDIR /app
+#10 CACHED
+
+#11 [dashboard internal] load build context
+#11 DONE 0.0s
+
+#12 [dashboard 1/3] FROM docker.io/library/nginx:alpine@sha256:e7257f1ef28ba17cf7c248cb8ccf6f0c6e0228ab9c315c152f9c203cd34cf6d1
+#12 resolve docker.io/library/nginx:alpine@sha256:e7257f1ef28ba17cf7c248cb8ccf6f0c6e0228ab9c315c152f9c203cd34cf6d1 0.1s done
+#12 CACHED
+
+#13 [api 3/5] COPY requirements.txt .
+#13 DONE 0.1s
+
+#11 [dashboard internal] load build context
+#11 transferring context: 211B done
+#11 DONE 0.0s
+
+#14 [dashboard 2/3] COPY . /usr/share/nginx/html
+#14 DONE 0.0s
+
+#15 [dashboard 3/3] RUN echo 'server {     listen 80;     root /usr/share/nginx/html;     index index.html;     location /health { return 200 "OK"; add_header Content-Type text/plain; }     location / { try_files $uri $uri/ /index.html; } }' > /etc/nginx/conf.d/default.conf
+#15 DONE 0.3s
+
+#16 [api 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#16 ...
+
+#17 [dashboard] exporting to image
+#17 exporting layers 0.1s done
+#17 exporting manifest sha256:d12daad46cbe47c357499428f9716e61fb993849e8f7e9d6001bf102cb7cadc2 0.0s done
+#17 exporting config sha256:8bc93057d50f3f53283bdf2c5efe5bf8ce52237bc85512c0d037becb011c9ec5 0.0s done
+#17 exporting attestation manifest sha256:7d7005b6fce34f272a3f495771a823990614dec67b5720669d1180a601b9dd9f 0.0s done
+#17 exporting manifest list sha256:75bd33e3199f7f34b15096a0e6c076d8fd75c0751043ec2ffc1de7f9401c4002 done
+#17 naming to docker.io/library/tf05-dashboard:latest done
+#17 unpacking to docker.io/library/tf05-dashboard:latest 0.0s done
+#17 DONE 0.2s
+
+#18 [dashboard] resolving provenance for metadata file
+#18 DONE 0.0s
+
+#16 [api 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#16 1.601 Collecting flask==3.0.3 (from -r requirements.txt (line 1))
+#16 1.659   Downloading flask-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+#16 1.686 Collecting flask-cors==4.0.1 (from -r requirements.txt (line 2))
+#16 1.699   Downloading Flask_Cors-4.0.1-py2.py3-none-any.whl.metadata (5.5 kB)
+#16 1.782 Collecting psycopg2-binary==2.9.9 (from -r requirements.txt (line 3))
+#16 1.796   Downloading psycopg2_binary-2.9.9-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.4 kB)
+#16 1.834 Collecting requests==2.32.3 (from -r requirements.txt (line 4))
+#16 1.848   Downloading requests-2.32.3-py3-none-any.whl.metadata (4.6 kB)
+#16 1.893 Collecting pyyaml==6.0.2 (from -r requirements.txt (line 5))
+#16 1.909   Downloading PyYAML-6.0.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+#16 1.992 Collecting psutil==6.0.0 (from -r requirements.txt (line 6))
+#16 2.004   Downloading psutil-6.0.0-cp36-abi3-manylinux_2_12_x86_64.manylinux2010_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (21 kB)
+#16 2.049 Collecting Werkzeug>=3.0.0 (from flask==3.0.3->-r requirements.txt (line 1))
+#16 2.062   Downloading werkzeug-3.1.7-py3-none-any.whl.metadata (4.0 kB)
+#16 2.085 Collecting Jinja2>=3.1.2 (from flask==3.0.3->-r requirements.txt (line 1))
+#16 2.096   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#16 2.116 Collecting itsdangerous>=2.1.2 (from flask==3.0.3->-r requirements.txt (line 1))
+#16 2.131   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#16 2.155 Collecting click>=8.1.3 (from flask==3.0.3->-r requirements.txt (line 1))
+#16 2.170   Downloading click-8.3.1-py3-none-any.whl.metadata (2.6 kB)
+#16 2.187 Collecting blinker>=1.6.2 (from flask==3.0.3->-r requirements.txt (line 1))
+#16 2.198   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#16 2.321 Collecting charset-normalizer<4,>=2 (from requests==2.32.3->-r requirements.txt (line 4))
+#16 2.334   Downloading charset_normalizer-3.4.6-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+#16 2.338      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.6/40.6 kB 17.2 MB/s eta 0:00:00
+#16 2.360 Collecting idna<4,>=2.5 (from requests==2.32.3->-r requirements.txt (line 4))
+#16 2.373   Downloading idna-3.11-py3-none-any.whl.metadata (8.4 kB)
+#16 2.412 Collecting urllib3<3,>=1.21.1 (from requests==2.32.3->-r requirements.txt (line 4))
+#16 2.425   Downloading urllib3-2.6.3-py3-none-any.whl.metadata (6.9 kB)
+#16 2.451 Collecting certifi>=2017.4.17 (from requests==2.32.3->-r requirements.txt (line 4))
+#16 2.464   Downloading certifi-2026.2.25-py3-none-any.whl.metadata (2.5 kB)
+#16 2.539 Collecting MarkupSafe>=2.0 (from Jinja2>=3.1.2->flask==3.0.3->-r requirements.txt (line 1))
+#16 2.555   Downloading markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#16 2.581 Downloading flask-3.0.3-py3-none-any.whl (101 kB)
+#16 2.592    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 101.7/101.7 kB 10.1 MB/s eta 0:00:00
+#16 2.604 Downloading Flask_Cors-4.0.1-py2.py3-none-any.whl (14 kB)
+#16 2.620 Downloading psycopg2_binary-2.9.9-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.0 MB)
+#16 2.847    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 13.4 MB/s eta 0:00:00
+#16 2.860 Downloading requests-2.32.3-py3-none-any.whl (64 kB)
+#16 2.866    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 64.9/64.9 kB 13.8 MB/s eta 0:00:00
+#16 2.877 Downloading PyYAML-6.0.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (762 kB)
+#16 2.944    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 763.0/763.0 kB 11.8 MB/s eta 0:00:00
+#16 2.955 Downloading psutil-6.0.0-cp36-abi3-manylinux_2_12_x86_64.manylinux2010_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (290 kB)
+#16 2.982    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 290.5/290.5 kB 12.1 MB/s eta 0:00:00
+#16 2.993 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#16 3.004 Downloading certifi-2026.2.25-py3-none-any.whl (153 kB)
+#16 3.018    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 153.7/153.7 kB 13.0 MB/s eta 0:00:00
+#16 3.031 Downloading charset_normalizer-3.4.6-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (204 kB)
+#16 3.049    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 204.7/204.7 kB 12.6 MB/s eta 0:00:00
+#16 3.059 Downloading click-8.3.1-py3-none-any.whl (108 kB)
+#16 3.069    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 108.3/108.3 kB 12.8 MB/s eta 0:00:00
+#16 3.082 Downloading idna-3.11-py3-none-any.whl (71 kB)
+#16 3.089    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 71.0/71.0 kB 13.1 MB/s eta 0:00:00
+#16 3.099 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#16 3.111 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#16 3.122    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 15.0 MB/s eta 0:00:00
+#16 3.135 Downloading urllib3-2.6.3-py3-none-any.whl (131 kB)
+#16 3.143    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 131.6/131.6 kB 22.9 MB/s eta 0:00:00
+#16 3.152 Downloading werkzeug-3.1.7-py3-none-any.whl (226 kB)
+#16 3.170    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 226.3/226.3 kB 14.3 MB/s eta 0:00:00
+#16 3.182 Downloading markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#16 3.247 Installing collected packages: urllib3, pyyaml, psycopg2-binary, psutil, MarkupSafe, itsdangerous, idna, click, charset-normalizer, certifi, blinker, Werkzeug, requests, Jinja2, flask, flask-cors
+#16 3.969 Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.3 Werkzeug-3.1.7 blinker-1.9.0 certifi-2026.2.25 charset-normalizer-3.4.6 click-8.3.1 flask-3.0.3 flask-cors-4.0.1 idna-3.11 itsdangerous-2.2.0 psutil-6.0.0 psycopg2-binary-2.9.9 pyyaml-6.0.2 requests-2.32.3 urllib3-2.6.3
+#16 3.969 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#16 4.053 
+#16 4.053 [notice] A new release of pip is available: 24.0 -> 26.0.1
+#16 4.053 [notice] To update, run: pip install --upgrade pip
+#16 DONE 4.3s
+
+#19 [api 5/5] COPY . .
+#19 DONE 0.0s
+
+#20 [api] exporting to image
+#20 exporting layers 1.0s done
+#20 exporting manifest sha256:3b36988e96c2f3b9e0756b5c4fb90cf83bc6480a12d5b793bcff5d3ccd32d5e6 done
+#20 exporting config sha256:16d7274b2d5d8c10f2a7b1512283baff511193256bd406765bd935d709edbd8b done
+#20 exporting attestation manifest sha256:d6b029b8415b148ffb9ee03143ad03c0187765cf690a97c6ed5e37178aebbf44 0.0s done
+#20 exporting manifest list sha256:842388569f539bd38f57647cd858c6c8beb42319c659cd6c0a3aeda8d1f32746 done
+#20 naming to docker.io/library/tf05-api:latest done
+#20 unpacking to docker.io/library/tf05-api:latest
+#20 unpacking to docker.io/library/tf05-api:latest 0.4s done
+#20 DONE 1.5s
+
+#21 [api] resolving provenance for metadata file
+#21 DONE 0.0s
+ tf05-api  Built
+ tf05-dashboard  Built
+[21:00:07] Imagem tf05-api OK
+[21:00:07] Imagem tf05-dashboard OK
+[21:00:07] === Build concluído com sucesso! Log: logs/build_20260401_205959.log ===

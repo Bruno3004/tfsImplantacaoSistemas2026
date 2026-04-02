@@ -1,0 +1,16 @@
+[21:03:19] === Iniciando limpeza de recursos ===
+[21:03:19] Removendo logs antigos...
+[21:03:19] Logs antigos removidos.
+[21:03:19] Removendo backups antigos...
+[21:03:20] Backups antigos removidos.
+[21:03:20] Removendo imagens Docker não utilizadas...
+Total reclaimed space: 0B
+[21:03:20] Removendo volumes Docker órfãos...
+Deleted Volumes:
+40aa443f7690a15392f0a3f19aff77638eb633ca59ec1805cc286efa23a82291
+
+Total reclaimed space: 88B
+[21:03:20] Limpando histórico antigo no banco de dados...
+service "db" is not running
+[21:03:20] AVISO: banco não disponível, pulando limpeza SQL
+[21:03:20] === Limpeza concluída! ===
